@@ -1,0 +1,10 @@
+^G:\PROJECTS\SUNNYLAND\BUILD\CMAKEFILES\8626CBD32ACA94E26F1199BBBA3C2940\GENERATE.STAMP.RULE
+setlocal
+G:\PROJECTS\sunnyland\cmake\bin\cmake.exe -SG:/PROJECTS/sunnyland -BG:/PROJECTS/sunnyland/build --check-stamp-list CMakeFiles/generate.stamp.list --vs-solution-file G:/PROJECTS/sunnyland/build/SunnyLand.sln
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd
