@@ -1,3 +1,0 @@
-G:/PROJECTS/sunnyland/build/CMakeFiles/game.dir
-G:/PROJECTS/sunnyland/build/CMakeFiles/ALL_BUILD.dir
-G:/PROJECTS/sunnyland/build/CMakeFiles/ZERO_CHECK.dir
