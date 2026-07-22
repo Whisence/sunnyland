@@ -1,2 +1,0 @@
-#ifndef test
-#define test

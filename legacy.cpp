@@ -25,7 +25,6 @@ struct Vertex {
 const double PI = 3.14159265358979323846; //фиг знает пригодится или нет, пусть будет здесь
 
 
-// Вершинный шейдер
 static const char* vertex_shader_text =
 R"(#version 330 core
 uniform mat4 MVP;
@@ -459,7 +458,6 @@ loadAllTextures();
         deltaTime = GetDeltaTime(time, oldTime);
         oldTime = glfwGetTime();
 
-        
 
         int width, height;
         glfwGetFramebufferSize(window, &width, &height);
@@ -474,17 +472,17 @@ loadAllTextures();
 
     
         
-        for (int i = 0; i < game.objectCount; i++) {
-        if (game.objType[i] == 3)
-            ballMovement(i, dir, deltaTime);
-        glBindBuffer(GL_ARRAY_BUFFER, game.VBOs[i]);
+        for (int i = 0; i < game.objectCount; i++) {    
+            if (game.objType[i] == 3)
+                ballMovement(i, dir, deltaTime);
+            glBindBuffer(GL_ARRAY_BUFFER, game.VBOs[i]);
 
-        Vertex vertices[4];
+            Vertex vertices[4];
 
-    vertices[0] = {{game.positions[i].x - game.sizes[i].x, game.positions[i].y + game.sizes[i].y}, {1.0f, 1.0f, 1.0f}, {1.0f, 0.0f}};
-    vertices[1] = {{game.positions[i].x + game.sizes[i].x, game.positions[i].y + game.sizes[i].y}, {1.0f, 1.0f, 1.0f}, {0.0f, 0.0f}};
-    vertices[2] = {{game.positions[i].x + game.sizes[i].x, game.positions[i].y - game.sizes[i].y}, {1.0f, 1.0f, 1.0f}, {0.0f, 1.0f}};
-    vertices[3] = {{game.positions[i].x - game.sizes[i].x, game.positions[i].y - game.sizes[i].y}, {1.0f, 1.0f, 1.0f}, {1.0f, 1.0f}};
+        vertices[0] = {{game.positions[i].x - game.sizes[i].x, game.positions[i].y + game.sizes[i].y}, {1.0f, 1.0f, 1.0f}, {1.0f, 0.0f}};
+        vertices[1] = {{game.positions[i].x + game.sizes[i].x, game.positions[i].y + game.sizes[i].y}, {1.0f, 1.0f, 1.0f}, {0.0f, 0.0f}};
+        vertices[2] = {{game.positions[i].x + game.sizes[i].x, game.positions[i].y - game.sizes[i].y}, {1.0f, 1.0f, 1.0f}, {0.0f, 1.0f}};
+        vertices[3] = {{game.positions[i].x - game.sizes[i].x, game.positions[i].y - game.sizes[i].y}, {1.0f, 1.0f, 1.0f}, {1.0f, 1.0f}};
 
         glBufferSubData(GL_ARRAY_BUFFER, 0, sizeof(vertices), vertices);
         // Устанавливаем матрицу в шейдер

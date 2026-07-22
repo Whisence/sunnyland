@@ -7,6 +7,7 @@ Window::Window(int width, int height, const char* title){
     this->isWindowed = true;
     this->window = nullptr;
     std::cout << "window object created!" << std::endl;
+    
 }
 
 void Window::windowInit() {
@@ -59,17 +60,23 @@ void Window::keyboardCallback(GLFWwindow* glfwWin, int key, int scancode, int ac
         win->switchWindowMode();
     }
 }
+
+
 void Window::framebufferSizeCallback(GLFWwindow* glfwWin, int newWidth, int newHeight) {
     Window* win = static_cast<Window*>(glfwGetWindowUserPointer(glfwWin));
     if (win) {
         win->width = newWidth;
         win->height = newHeight;
         glViewport(0, 0, newWidth, newHeight);
+        win->pixel_x = 2.0f / newWidth;//Для разрешения пикселей.
+        win->pixel_y = 2.0f / newHeight;//Для разрешения пикселей.
     }
 }
+
 
 Window::~Window() {
     if (window) {
         glfwDestroyWindow(window);
+        glfwTerminate();
     }
 }

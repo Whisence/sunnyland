@@ -1,0 +1,20 @@
+# Папки сборки
+build/
+cmake-build-*/
+Debug/
+Release/
+x64/
+# Системные файлы
+.DS_Store
+Thumbs.db
+
+# Временные файлы
+*.log
+*.tmp
+*.cache
+
+# IDE и редакторы
+.vscode/
+.idea/
+*.suo
+*.user
