@@ -20,7 +20,10 @@ public:
     void setPosition(float x, float y) {pos.x = x; pos.y = y; updateVertices();}
     void setSize(float x, float y) {size.x = x; size.y = y; updateVertices();}
     void updateVertices();
+    
 protected:
+    Vertex vertices[4];
+    virtual void Verticesinit();
     void init();
     GLuint textureID;
 };

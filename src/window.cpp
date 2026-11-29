@@ -7,6 +7,7 @@ Window::Window(int width, int height, const char* title){
     this->isWindowed = true;
     this->window = nullptr;
     std::cout << "window object created!" << std::endl;
+    windowInit();
     
 }
 
@@ -16,7 +17,6 @@ void Window::windowInit() {
     glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);
     this->window = glfwCreateWindow(width, height, title, NULL, NULL);
 
-    
 
     if (!window) {
         std::cerr << "Failed to create GLFW window" << std::endl;

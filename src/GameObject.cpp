@@ -6,16 +6,26 @@
 
 
 GameObject::GameObject()
-    : pos(0.0f), size(1.0f), speed(0.0f), angle(0.0f) 
+    : pos(0.0f), size(1.0f), speed(0.0f), angle(0.0f)
     {
         glGenVertexArrays(1, &VAO);
         glGenBuffers(1, &VBO);
         init();
+ 
     }
 
+    /*
+GameObject::GameObject(float red, float green, float blue)
+    : pos(0.0f), size(1.0f), speed(0.0f), angle(0.0f)
+    {
+        glGenVertexArrays(1, &VAO);
+        glGenBuffers(1, &VBO);
+        init();
+ 
+    }
+*/
 void GameObject::update(float deltaTime) {
 }
-
 void GameObject::draw() {
     if (textureID == 0) return; // нет текстуры – не рисуем
     glBindVertexArray(VAO);
@@ -23,16 +33,15 @@ void GameObject::draw() {
     glDrawArrays(GL_TRIANGLE_FAN, 0, 4);
     glBindVertexArray(0);
 }
-
+void GameObject::Verticesinit(){
+        vertices[0] = {{pos.x - size.x / 2, pos.y + size.y / 2}, {0.0f, 1.0f}};   // левый верх
+        vertices[1] = {{pos.x - size.x / 2, pos.y - size.y / 2}, {0.0f, 0.0f}};   // левый низ
+        vertices[2] = {{pos.x + size.x / 2, pos.y - size.y / 2}, {1.0f, 0.0f}};   // правый низ
+        vertices[3] = {{pos.x + size.x / 2, pos.y + size.y / 2}, {1.0f, 1.0f}};   // правый верх
+}
 void GameObject::init()
 {
-    Vertex vertices[] = {
-        {{pos.x - size.x / 2, pos.y + size.y / 2}, {0.0f, 1.0f}},  // левый верх
-        {{pos.x - size.x / 2, pos.y - size.y / 2}, {0.0f, 0.0f}},  // левый низ
-        {{pos.x + size.x / 2, pos.y - size.y / 2}, {1.0f, 0.0f}},  // правый низ
-        {{pos.x + size.x / 2, pos.y + size.y / 2}, {1.0f, 1.0f}}   // правый верх
-    };
-
+    Verticesinit();
     glBindVertexArray(VAO);
     glBindBuffer(GL_ARRAY_BUFFER, VBO);
     glBufferData(GL_ARRAY_BUFFER, sizeof(vertices), vertices, GL_DYNAMIC_DRAW);
@@ -48,14 +57,8 @@ void GameObject::init()
     glBindVertexArray(0);
     updateVertices();
 }
-
 void GameObject::updateVertices() {
-    Vertex vertices[] = {
-        {{pos.x - size.x/2, pos.y + size.y/2}, {0.0f, 1.0f}},
-        {{pos.x - size.x/2, pos.y - size.y/2}, {0.0f, 0.0f}},
-        {{pos.x + size.x/2, pos.y - size.y/2}, {1.0f, 0.0f}},
-        {{pos.x + size.x/2, pos.y + size.y/2}, {1.0f, 1.0f}}
-    };
+    Verticesinit();
     glBindBuffer(GL_ARRAY_BUFFER, VBO);
     glBufferData(GL_ARRAY_BUFFER, sizeof(vertices), vertices, GL_DYNAMIC_DRAW);
     // атрибуты настраивать повторно не нужно (они уже заданы)

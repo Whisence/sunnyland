@@ -8,6 +8,11 @@ x64/
 .DS_Store
 Thumbs.db
 
+game.py
+game1.py
+test.cpp
+test1.cpp
+
 # Временные файлы
 *.log
 *.tmp

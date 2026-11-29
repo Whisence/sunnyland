@@ -25,7 +25,10 @@ src/GameObject.cpp
 src/TextureLoader.cpp 
 src/Cursor.cpp 
 src/shaders.cpp 
+src/TextObject.cpp
 )
+target_compile_options(game PRIVATE /utf-8)#Для работы utf8
+
 #add_executable(game test.cpp)
 #Штука чтобы игра без консоли запускалась ↓
 #if(WIN32)
