@@ -24,7 +24,7 @@ public:
 protected:
     Vertex vertices[4];
     virtual void Verticesinit();
-    void init();
+    virtual void init();
     GLuint textureID;
 };
 #endif

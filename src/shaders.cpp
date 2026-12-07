@@ -35,3 +35,28 @@ GLuint compileShader() {
     glDeleteShader(fragmentshader);
     return shaderprogram;
 }
+GLuint compileShaderforText() {
+    GLuint vertexshader = glCreateShader(GL_VERTEX_SHADER);
+    glShaderSource(vertexshader, 1, &vertexshadertextfortext, NULL);
+    glCompileShader(vertexshader);
+    check_shader_compile(vertexshader);
+    GLuint fragmentshader = glCreateShader(GL_FRAGMENT_SHADER);
+    glShaderSource(fragmentshader, 1, &fragmentshadertextfortext, NULL);
+    glCompileShader(fragmentshader);
+    check_shader_compile(fragmentshader);
+    GLuint shaderprogram = glCreateProgram();
+    glAttachShader(shaderprogram, vertexshader);
+    glAttachShader(shaderprogram, fragmentshader);
+    glLinkProgram(shaderprogram);
+    GLint success;
+    glGetProgramiv(shaderprogram, GL_LINK_STATUS, &success);
+        if (!success) {
+            char infoLog[512];
+            glGetProgramInfoLog(shaderprogram, 512, NULL, infoLog);
+            std::cerr << "Shader linking failed:\n" << infoLog << std::endl;
+            }
+    //удаляем шейдеры после линковки
+    glDeleteShader(vertexshader);
+    glDeleteShader(fragmentshader);
+    return shaderprogram;
+}

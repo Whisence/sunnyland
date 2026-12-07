@@ -44,7 +44,7 @@ int main(){
     Window window(840, 640, "Sunny land!"); //Создания объекта окна из класса окна
     // Проверка библиотек
     //window.windowInit();//Запуск метода инициализации окна
-
+    
     if (!window.getWindow()) {
         std::cerr << "Failed to create GLFW window" << std::endl;
         glfwTerminate();
@@ -66,6 +66,7 @@ int main(){
 
 
     GLuint shaderprogram = compileShader();
+    GLuint shaderprogramforText = compileShaderforText();
 
 
 
@@ -92,7 +93,7 @@ int main(){
     background.setTexture(loadTexture("../assets/bg.jpg"));
     GameObject ball;
     GLint fontTX = loadTexture("../assets/font3.png");
-    TextObject Test(u"Hello", 0.0f, 0.2f);
+    TextObject Test(u"Hello", 0.0f, 0.2f, glm::vec4(0.4f,0.3f,0.1f,1.0f));
     Test.setTexture(fontTX);
 
     ball.setTexture(loadTexture("../assets/ball.png"));
@@ -125,11 +126,7 @@ int main(){
         glPolygonMode(GL_FRONT_AND_BACK, GL_FILL);
         player.draw();
         ball.draw();
-        Test.draw();
-        for (auto& obj : Test.symbols_list){
-            if (obj.UpperCase) obj.setSize(0.12f, 0.13f);
-            else obj.setSize(0.1f, 0.11f);
-        }
+        
         cursor.setSize(64.0f *4*window.pixel_x, 64.0f * 4*window.pixel_y);
         ball.setSize(64.0f *1*window.pixel_x, 64.0f * 1*window.pixel_y);
         player.setSize(64.0f *4*window.pixel_x, 64.0f * 4*window.pixel_y);
@@ -146,7 +143,13 @@ int main(){
         //counter++;
         cursor.mousePos(mouseX, mouseY, width, height);
         cursor.draw();
+        glUseProgram(shaderprogramforText);
 
+        Test.draw();
+        for (auto& obj : Test.symbols_list){
+            if (obj.UpperCase) obj.setSize(0.12f, 0.13f);
+            else obj.setSize(0.1f, 0.11f);
+        }
 
         if (glfwGetKey(window.getWindow(), GLFW_KEY_W) == GLFW_PRESS) {
             player.setPosition(player.pos.x, player.pos.y += 0.003f);
@@ -169,6 +172,7 @@ int main(){
 
 
     glDeleteProgram(shaderprogram);
+    glDeleteProgram(shaderprogramforText);
     //glfwTerminate(); //Удаляем из памяти glfw
     return EXIT_SUCCESS;//возвращаем успешный выход из игры
 }

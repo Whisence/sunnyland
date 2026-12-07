@@ -8,16 +8,19 @@
 #include <vector>
 class SymbolObject : public GameObject{
     public:
+        glm::vec4 color;
         bool UpperCase;
         uint16_t character;
         //SymbolObject(int charcode, float x, float y); //Конструктор
-        SymbolObject (std::uint16_t charcode, float x, float y); //новый конструктор
+        SymbolObject (std::uint16_t charcode, float x, float y, glm::vec4 color); //новый конструктор
         ~SymbolObject() = default;//Деструктор
         void Verticesinit() override;
+        void init() override;
+        VertexRGBA verticesT[4];
 };
 class TextObject{
     public:
-        TextObject(std::u16string text, float x, float y);
+        TextObject(std::u16string text, float x, float y, glm::vec4 color);
         ~TextObject() = default; //деструктор
         std::vector<SymbolObject> symbols_list;
         void draw();

@@ -28,4 +28,31 @@ void main()
 )";
 void check_shader_compile(GLuint shader);
 GLuint compileShader();
+GLuint compileShaderforText();
+
+static const char* vertexshadertextfortext =
+R"(#version 330 core
+layout(location = 0) in vec2 pos;
+layout(location = 1) in vec2 tposi;
+layout(location = 2) in vec4 color;
+out vec2 tpos;
+out vec4 textcolor;
+void main()
+{
+    gl_Position = vec4(pos, 0.0 , 1.0);
+    tpos = tposi;
+    textcolor = color;
+}
+)";
+static const char* fragmentshadertextfortext =
+R"(#version 330 core
+out vec4 FragColor;
+in vec2 tpos;
+in vec4 textcolor;
+uniform sampler2D ourTexture;
+void main()
+{
+    FragColor=texture(ourTexture, tpos) * textcolor;
+}
+)";
 #endif
