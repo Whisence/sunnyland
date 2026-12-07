@@ -26,8 +26,10 @@ src/TextureLoader.cpp
 src/Cursor.cpp 
 src/shaders.cpp 
 src/TextObject.cpp
+icon.rc #В идеале на будущее вынести в отдельное место, из за этого не будет кроссплатформенности.
 )
 target_compile_options(game PRIVATE /utf-8)#Для работы utf8
+set_target_properties(game PROPERTIES OUTPUT_NAME "Sunny Land")
 
 #add_executable(game test.cpp)
 #Штука чтобы игра без консоли запускалась ↓

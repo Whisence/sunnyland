@@ -1,2 +1,2 @@
 cd build
-.\Debug\game.exe
+.\Debug\"Sunny Land.exe"

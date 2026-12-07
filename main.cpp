@@ -88,34 +88,13 @@ int main(){
     cursor.setSize(64* 8*pixelx, 64 * 8*pixely);
     cursor.updateVertices();
 
-
+    GameObject background;
+    background.setTexture(loadTexture("../assets/bg.jpg"));
     GameObject ball;
-/*
-    std::vector<SymbolObject> objects;
-    objects.reserve(12);
-    //SymbolObject Damn[4];
-    for (int i=0; i<24; i = i+2)
-    {
-       objects.emplace_back(i);
-    }
-    for (auto& obj : objects)
-        obj.setTexture(loadTexture("../assets/font3.png"));//Жесть я тупица, для каждого символа загружаю еще раз текстуру
-*/
-    //Damn.setTexture(loadTexture("../assets/font1.png"));
+    GLint fontTX = loadTexture("../assets/font3.png");
+    TextObject Test(u"Hello", 0.0f, 0.2f);
+    Test.setTexture(fontTX);
 
-    //TextObject TextTest(u"Hello", 0.0f, 0.0f);// тест текста
-    GLuint font = loadTexture("../assets/font3.png");
-    std::vector<SymbolObject> symbols;
-    symbols.reserve(63);
-    for (int i=0; i < 63; i++){
-        symbols.emplace_back(i, 0.1f*i, 0.0f);
-        symbols[i].setTexture(font);
-    }
-    //SymbolObject TestSymbol(0x0410, 0.0f, 0.0f);
-    SymbolObject TestSymbol(u'А', 0.0f, 0.0f);
-    std::cout << TestSymbol.character << std::endl;
-    TestSymbol.setTexture(loadTexture("../assets/font3.png"));
-    //SymbolObject TestSymbol(1, 0.0f, 0.0f);
     ball.setTexture(loadTexture("../assets/ball.png"));
     ball.setSize(64.0f *4*window.pixel_x, 64.0f * 4*window.pixel_y);  
     double mouseX, mouseY;
@@ -130,8 +109,6 @@ int main(){
         frames[i] = loadTexture(path.c_str());
     }
     int currentframe = 0;
-    //TextObject test(u"Hello", 0.0f, 0.0f);
-    //int counter = 0;
     while (!glfwWindowShouldClose(window.getWindow()))//Главный цикл. Работает и ждет пока окно не будет закрыто
     {
         
@@ -141,41 +118,18 @@ int main(){
         glUseProgram(shaderprogram);
 
         glfwGetCursorPos(window.getWindow(), &mouseX, &mouseY);
+        background.setSize(2.0f, 2.0f);
+        background.draw();
 
         // Рисуем только контуры (линии) вместо заливки
         glPolygonMode(GL_FRONT_AND_BACK, GL_FILL);
         player.draw();
         ball.draw();
-
-        /*int j=0;int i=0;
-        for (auto& obj : symbols){
-            obj.draw();
-            obj.setSize(10.0f * 8 * window.pixel_x, 10.0f * 8 * window.pixel_y);
-            obj.setPosition(-0.75f+(i*0.125f), 0.75f-(j*0.250f));
-            i++; 
-            if (i>10) {i=0; j++;}
-        }*/
-        TestSymbol.draw();
-        TestSymbol.setSize(64.0f *4*window.pixel_x, 64.0f * 4*window.pixel_y);
-/*  
-        //Damn.draw();
-        int i=0;
-        int j=0;
-        for (auto& obj : objects){
-            obj.draw();
-            obj.setSize((64.0f / objects.size() * 4) *4*window.pixel_x, (64.0f / objects.size()* 4) * 4*window.pixel_y);
-            obj.setPosition(-0.75f+(i*0.25f), 0.75f-(j*0.25f));
-            i++;
-            if (i>3) {
-                i=0;
-                j++;
-            }
-
+        Test.draw();
+        for (auto& obj : Test.symbols_list){
+            if (obj.UpperCase) obj.setSize(0.12f, 0.13f);
+            else obj.setSize(0.1f, 0.11f);
         }
-*/
-        //Damn.setSize(64.0f *4*window.pixel_x, 64.0f * 4*window.pixel_y);
-
-        //test.draw();
         cursor.setSize(64.0f *4*window.pixel_x, 64.0f * 4*window.pixel_y);
         ball.setSize(64.0f *1*window.pixel_x, 64.0f * 1*window.pixel_y);
         player.setSize(64.0f *4*window.pixel_x, 64.0f * 4*window.pixel_y);

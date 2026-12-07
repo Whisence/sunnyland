@@ -8,7 +8,7 @@
 #include <vector>
 class SymbolObject : public GameObject{
     public:
-        //int character;
+        bool UpperCase;
         uint16_t character;
         //SymbolObject(int charcode, float x, float y); //Конструктор
         SymbolObject (std::uint16_t charcode, float x, float y); //новый конструктор
@@ -21,6 +21,7 @@ class TextObject{
         ~TextObject() = default; //деструктор
         std::vector<SymbolObject> symbols_list;
         void draw();
+        void setTexture(GLuint TexID);
 };
 struct GlyphUV {//Структура для хранения текстурных координат одного символа
     float x0, y0, x1, y1;
