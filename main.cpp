@@ -93,7 +93,7 @@ int main(){
     background.setTexture(loadTexture("../assets/bg.jpg"));
     GameObject ball;
     GLint fontTX = loadTexture("../assets/font3.png");
-    TextObject Test(u"Hello", 0.0f, 0.2f, glm::vec4(0.4f,0.3f,0.1f,1.0f));
+    TextObject Test(u"Hello", 0.0f, 0.2f, glm::vec4(0.4f,0.3f,0.1f,1.0f));//Исправить, не работает сейчас
     Test.setTexture(fontTX);
 
     ball.setTexture(loadTexture("../assets/ball.png"));

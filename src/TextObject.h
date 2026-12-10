@@ -16,6 +16,7 @@ class SymbolObject : public GameObject{
         ~SymbolObject() = default;//Деструктор
         void Verticesinit() override;
         void init() override;
+        void updateVertices() override;
         VertexRGBA verticesT[4];
 };
 class TextObject{

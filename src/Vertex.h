@@ -14,6 +14,6 @@ struct VertexRGB{
 struct VertexRGBA{
     glm::vec2 pos;
     glm::vec2 tex;
-    glm::vec4 col;
+    glm::vec4 color;
 };
 #endif

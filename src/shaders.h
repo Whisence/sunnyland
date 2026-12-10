@@ -52,7 +52,8 @@ in vec4 textcolor;
 uniform sampler2D ourTexture;
 void main()
 {
-    FragColor=texture(ourTexture, tpos) * textcolor;
+    vec4 tex = texture(ourTexture, tpos);
+    FragColor=vec4(textcolor.rgb, tex.a*textcolor.a);
 }
 )";
 #endif

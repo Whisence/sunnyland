@@ -12,7 +12,8 @@ SymbolObject::SymbolObject(std::uint16_t charcode, float x, float y, glm::vec4 c
 {       
         if (character > 64 && character <= 96) UpperCase = true; else UpperCase = false;
         setPosition(x,y);
-        updateVertices();
+        //updateVertices();
+        init();
         
 }
 void SymbolObject::Verticesinit(){
@@ -24,13 +25,18 @@ void SymbolObject::Verticesinit(){
                 verticesT[0] = {{pos.x, pos.y + size.y},                  {Glyphs[0].x0, Glyphs[0].y1}, color};   // левый верх
                 verticesT[1] = {{pos.x, pos.y},                           {Glyphs[0].x0, Glyphs[0].y0}, color};   // левый низ
                 verticesT[2] = {{pos.x + size.x / 2, pos.y},              {Glyphs[0].x1, Glyphs[0].y0}, color};   // правый низ
-                verticesT[3] = {{pos.x + size.x / 2, pos.y + size.y / 2}, {Glyphs[0].x1, Glyphs[0].y1}, color};   // правый верх
+                verticesT[3] = {{pos.x + size.x / 2, pos.y + size.y}, {Glyphs[0].x1, Glyphs[0].y1}, color};   // правый верх
                 return;
         }
-        verticesT[0] = {{pos.x, pos.y + size.y},              {Glyphs[index].x0, Glyphs[index].y1}, color};   // левый верх
-        verticesT[1] = {{pos.x, pos.y},                       {Glyphs[index].x0, Glyphs[index].y0}, color};   // левый низ
-        verticesT[2] = {{pos.x + size.x / 2, pos.y},          {Glyphs[index].x1, Glyphs[index].y0}, color};   // правый низ
-        verticesT[3] = {{pos.x + size.x / 2, pos.y + size.y}, {Glyphs[index].x1, Glyphs[index].y1}, color};   // правый верх
+        verticesT[0] = {{pos.x, pos.y + size.y},              {Glyphs[index].x0, Glyphs[index].y1}, {color.r, color.g, color.b, color.a}};   // левый верх
+        verticesT[1] = {{pos.x, pos.y},                       {Glyphs[index].x0, Glyphs[index].y0}, {color.r, color.g, color.b, color.a}};   // левый низ
+        verticesT[2] = {{pos.x + size.x / 2, pos.y},          {Glyphs[index].x1, Glyphs[index].y0}, {color.r, color.g, color.b, color.a}};   // правый низ
+        verticesT[3] = {{pos.x + size.x / 2, pos.y + size.y}, {Glyphs[index].x1, Glyphs[index].y1}, {color.r, color.g, color.b, color.a}};   // правый верх
+}
+void SymbolObject::updateVertices(){
+    Verticesinit();
+    glBindBuffer(GL_ARRAY_BUFFER, VBO);
+    glBufferData(GL_ARRAY_BUFFER, sizeof(verticesT), verticesT, GL_DYNAMIC_DRAW);
 }
 void SymbolObject::init(){
     Verticesinit();
@@ -45,7 +51,7 @@ void SymbolObject::init(){
     glVertexAttribPointer(1, 2, GL_FLOAT, GL_FALSE, sizeof(VertexRGBA), (void*)offsetof(VertexRGBA, tex));
     glEnableVertexAttribArray(1);
     // Атрибут 2: цвет текста (4 float)
-    glVertexAttribPointer(2, 4, GL_FLOAT, GL_FALSE, sizeof(VertexRGBA), (void*)offsetof(VertexRGBA, col));
+    glVertexAttribPointer(2, 4, GL_FLOAT, GL_FALSE, sizeof(VertexRGBA), (void*)offsetof(VertexRGBA, color));
     glEnableVertexAttribArray(2);
 
     glBindBuffer(GL_ARRAY_BUFFER, 0);
@@ -56,7 +62,7 @@ void SymbolObject::init(){
 TextObject::TextObject(std::u16string text, float x, float y, glm::vec4 color){
         for (int i = 0; i < text.size(); i++)
 
-                this->symbols_list.push_back(SymbolObject(text[i], x+(0.07f*i), y, color));
+                this->symbols_list.push_back(SymbolObject(text[i], x+(0.07f*i), y, {color.r,color.g,color.b,color.a,}));
 }
 void TextObject::draw(){
         for (int i = 0; i < symbols_list.size(); i++)

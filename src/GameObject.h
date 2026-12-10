@@ -19,10 +19,11 @@ public:
     void setTexture(GLuint texID) { textureID = texID; }
     void setPosition(float x, float y) {pos.x = x; pos.y = y; updateVertices();}
     void setSize(float x, float y) {size.x = x; size.y = y; updateVertices();}
-    void updateVertices();
+    virtual void updateVertices();
     
 protected:
     Vertex vertices[4];
+    
     virtual void Verticesinit();
     virtual void init();
     GLuint textureID;
