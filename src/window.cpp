@@ -29,6 +29,7 @@ void Window::windowInit() {
     glfwSetKeyCallback(window, Window::keyboardCallback);
     glfwGetWindowPos(window, &windowedX, &windowedY);
     glfwGetWindowSize(window, &windowedWidth, &windowedHeight);
+    pixelResolution();
 }
 
 
@@ -68,11 +69,13 @@ void Window::framebufferSizeCallback(GLFWwindow* glfwWin, int newWidth, int newH
         win->width = newWidth;
         win->height = newHeight;
         glViewport(0, 0, newWidth, newHeight);
-        win->pixel_x = 2.0f / newWidth;//Для разрешения пикселей.
-        win->pixel_y = 2.0f / newHeight;//Для разрешения пикселей.
+        win->pixelResolution();
     }
 }
-
+void Window::pixelResolution(){
+    pixelX = 2.0f/this->width;
+    pixelY = 2.0f/this->height;
+}
 
 Window::~Window() {
     if (window) {

@@ -11,19 +11,7 @@ GameObject::GameObject()
         glGenVertexArrays(1, &VAO);
         glGenBuffers(1, &VBO);
         init();
- 
     }
-
-    /*
-GameObject::GameObject(float red, float green, float blue)
-    : pos(0.0f), size(1.0f), speed(0.0f), angle(0.0f)
-    {
-        glGenVertexArrays(1, &VAO);
-        glGenBuffers(1, &VBO);
-        init();
- 
-    }
-*/
 void GameObject::update(float deltaTime) {
 }
 void GameObject::draw() {

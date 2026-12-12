@@ -16,8 +16,8 @@ private:
     int windowedX, windowedY, windowedWidth, windowedHeight;
     
 public:
-    float pixel_x = 2.0f/ 640;
-    float pixel_y = 2.0f/ 420;
+    float pixelX = 2.0f/ 640;
+    float pixelY = 2.0f/ 420;
     Window(int width, int height, const char* title);
     void windowInit();
     void switchWindowMode();
@@ -25,7 +25,7 @@ public:
     static void keyboardCallback(GLFWwindow* glfwWin, int key, int scancode, int action, int mods);
     static void framebufferSizeCallback(GLFWwindow* glfwWin, int newWidth, int newHeight);
     ~Window();
-    void pixelResolution(int width, int height);
+    void pixelResolution();
     bool getPress();
 };
 

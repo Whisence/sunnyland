@@ -12,6 +12,5 @@ public:
     std::vector <GameObject> objects;
     void addObject(GameObject& obj);
     void draw();
-
 };
 #endif
