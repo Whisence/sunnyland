@@ -9,7 +9,8 @@
 #include "src/shaders.h"
 #include "src/TextObject.h"
 #include "src/ObjectManager.h"
-
+#include "src/AssetsManager.h"
+#include "src/BuildMode.h"
 #include <vector>
 
 #include <string>
@@ -60,11 +61,17 @@ int main(){
     ObjectManager objManager;
     
     Cursor cursor; cursor.setPixelSize(64*4, 64*4); objManager.addObject(cursor);
+
+
+
+
     glClearColor(0.2f, 0.3f, 0.3f, 1.0f); //заполнение экрана цветом
 
     glfwSetInputMode(window.getWindow(), GLFW_CURSOR, GLFW_CURSOR_HIDDEN);
     int width, height;//создаем переменные для высоты и ширины окна
-    cursor.setTexture(loadTexture("../assets/cursor.png"));
+    //cursor.setTexture(loadTexture(asset("cursor.png")));   //"../assets/cursor.png"
+    cursor.setTexture(loadTexture(asset("cursor.png")));   //"../assets/cursor.png"
+    std::cout << asset("cursor.png") << "\n";
     glfwGetFramebufferSize(window.getWindow(), &width, &height);
     
     cursor.updateVertices();
@@ -75,7 +82,7 @@ int main(){
     std::cout << "Размер SymbolObject: "<< sizeof(SymbolObject)<< "\n";
     std::cout << "Размер TextObject: "<< sizeof(TextObject)<< "\n";
     double mouseX, mouseY;
-
+    std::cout << BUILD_MODE <<std::endl;
     while (!glfwWindowShouldClose(window.getWindow()))//Главный цикл. Работает и ждет пока окно не будет закрыто
     {
         
