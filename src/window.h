@@ -4,6 +4,7 @@
 #include <iostream>
 #include <glad/glad.h>
 #include <GLFW/glfw3.h>
+#include "ObjectManager.h"
 
 class Window{
 private:
@@ -22,6 +23,8 @@ public:
     void windowInit();
     void switchWindowMode();
     GLFWwindow* getWindow() const { return window; }
+    int getWidth() {return width;}
+    int getHeight() {return height;}
     static void keyboardCallback(GLFWwindow* glfwWin, int key, int scancode, int action, int mods);
     static void framebufferSizeCallback(GLFWwindow* glfwWin, int newWidth, int newHeight);
     ~Window();

@@ -8,6 +8,7 @@
 #include "src/Cursor.h"
 #include "src/shaders.h"
 #include "src/TextObject.h"
+#include "src/ObjectManager.h"
 
 #include <vector>
 
@@ -55,28 +56,31 @@ int main(){
 
     GLuint shaderprogram = compileShader();
     GLuint shaderprogramforText = compileShaderforText();
-
     glfwSwapInterval(1);//Настраиваем интервал смены кадров, чтобы не рисовать кадры которые и так не видно.
-    Cursor cursor;
+    ObjectManager objManager;
+    
+    Cursor cursor; cursor.setPixelSize(64*4, 64*4); objManager.addObject(cursor);
     glClearColor(0.2f, 0.3f, 0.3f, 1.0f); //заполнение экрана цветом
 
     glfwSetInputMode(window.getWindow(), GLFW_CURSOR, GLFW_CURSOR_HIDDEN);
     int width, height;//создаем переменные для высоты и ширины окна
-    std::cout << "cursor size x: " << cursor.size.x << " y: " << cursor.size.y << std::endl;
     cursor.setTexture(loadTexture("../assets/cursor.png"));
     glfwGetFramebufferSize(window.getWindow(), &width, &height);
     
     cursor.updateVertices();
 
-
+    std::cout << "Размер GameObject: "<< sizeof(GameObject)<< "\n";
+    std::cout << "Размер Cursor: "<< sizeof(Cursor)<< "\n";
+    std::cout << "Размер Window: "<< sizeof(Window)<< "\n";
+    std::cout << "Размер SymbolObject: "<< sizeof(SymbolObject)<< "\n";
+    std::cout << "Размер TextObject: "<< sizeof(TextObject)<< "\n";
     double mouseX, mouseY;
-    std::cout << "cursor size x: " << cursor.size.x << " y: " << cursor.size.y << std::endl;
 
     while (!glfwWindowShouldClose(window.getWindow()))//Главный цикл. Работает и ждет пока окно не будет закрыто
     {
         
-        glfwGetFramebufferSize(window.getWindow(), &width, &height);//получаем размер буфера окна
-        glViewport(0, 0, width, height);//создаем вьюпорт для игры
+        //glfwGetFramebufferSize(window.getWindow(), &width, &height);//получаем размер буфера окна
+        //glViewport(0, 0, width, height);//создаем вьюпорт для игры
         glClear(GL_COLOR_BUFFER_BIT);//когда берем новый буфер то заполняем его цветом.
         glUseProgram(shaderprogram);
 
@@ -85,15 +89,13 @@ int main(){
         // Рисуем только контуры (линии) вместо заливки
         glPolygonMode(GL_FRONT_AND_BACK, GL_FILL);
         
-        cursor.setSize(64.0f *4*window.pixelX, 64.0f * 4*window.pixelY);
         
-        cursor.mousePos(mouseX, mouseY, width, height);
-        cursor.draw();
-        glUseProgram(shaderprogramforText);
+        cursor.mousePos(mouseX, mouseY, window.getWidth(), window.getHeight());
+        //glUseProgram(shaderprogramforText);
 
 
         // Можно вернуть обратно на GL_LINE для других объектов, но пока не нужно
-        
+        objManager.updateAll(window.pixelX, window.pixelY);
         glfwSwapBuffers(window.getWindow());//меняем буферы окна (у нас двойная буферизация)
         
         glfwPollEvents();//проверка всех событий по колбеку

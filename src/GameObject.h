@@ -3,6 +3,7 @@
 #include <glm/glm.hpp>
 #include <GLFW/glfw3.h>
 #include "Vertex.h"
+//#include "ObjectManager.h"
 class GameObject{
 public:
     glm::vec2 pos = glm::vec2 (0.0f, 0.0f);
@@ -10,7 +11,9 @@ public:
     glm::vec2 speed;
     GLuint VAO, VBO;
     int ID;
-    
+    int width = 1; //Ширина в пикселях
+    int height = 1; //Высота в пикселях
+    void setPixelSize(int width, int height) {this->width = width; this->height = height;}
     float angle;
     GameObject();
     virtual ~GameObject() = default;

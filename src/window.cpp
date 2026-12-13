@@ -68,7 +68,7 @@ void Window::framebufferSizeCallback(GLFWwindow* glfwWin, int newWidth, int newH
     if (win) {
         win->width = newWidth;
         win->height = newHeight;
-        glViewport(0, 0, newWidth, newHeight);
+        glViewport(0, 0, win->width, win->height);
         win->pixelResolution();
     }
 }
