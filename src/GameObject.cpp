@@ -52,4 +52,14 @@ void GameObject::updateVertices() {
     // атрибуты настраивать повторно не нужно (они уже заданы)
     
 }
+
+//Тест для вывода cout с помощью перегрузки ostream
+/*std::ostream& operator<<(std::ostream& os, const GameObject& o){
+    os << "Игровой объект\n"<<
+    << "Позиция x: " << o.pos.x << " в y: " << o.pos.y <<
+    "\n Размер x: " << o.size.x << " в y: " << o.size.y <<
+    "\n Размер в пикселях x: " << o.width.x << " в y: " << o.height.y <<
+    "\n";
+    return os
+}*/
 //В идеале разделить функции отрисовки и хранения данных объекта

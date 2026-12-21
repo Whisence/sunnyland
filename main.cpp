@@ -9,20 +9,27 @@
 #include "src/shaders.h"
 #include "src/TextObject.h"
 #include "src/ObjectManager.h"
-#include "src/AssetsManager.h"
+//#include "src/AssetsManager.h"
 #include "src/BuildMode.h"
 #include <vector>
-
 #include <string>
-
 #ifdef _WIN32 //Включаем библиотеку windows для ввода и вывода на данный момент.(Если не windows то не включаем)
 #define WIN32_LEAN_AND_MEAN //Эта директива облегчает библиотеку windows.h
 #include <windows.h>
 #endif
+#include "src/AssetsManager.h"
 static void error_callback(int error, const char* description) {
     std::cerr << "Error: " << description << std::endl; //Колбэк для ошибок
 }
-
+//Тест для вывода cout с помощью перегрузки ostream
+std::ostream& operator<<(std::ostream& os, const GameObject& o){
+    os << "Игровой объект\n"<<
+    "Позиция x: " << o.pos.x << " в y: " << o.pos.y <<
+    "\n Размер x: " << o.size.x << " в y: " << o.size.y <<
+    "\n Размер в пикселях x: " << o.width << " в y: " << o.height <<
+    "\n";
+    return os;
+}
 int main(){
     #ifdef _WIN32 // Это особая проверка для вывода и ввода из за особенностей Windows, ибо на винде легаси вывод и ввод который плохо поддерживает utf8
         SetConsoleOutputCP(CP_UTF8);
@@ -61,49 +68,59 @@ int main(){
     ObjectManager objManager;
     
     Cursor cursor; cursor.setPixelSize(64*4, 64*4); objManager.addObject(cursor);
-
-
-
+    std::cout << cursor;
+    std::vector <GameObject> tiles;
+    GLuint grassTexture = loadTexture(asset("grass1.png"));
+    GLuint tileTexture = loadTexture(asset("tile.png"));
+    for (int i=0; i<64; i++){
+        GameObject Tile; Tile.setPixelSize(64,64); Tile.setPosition((i%8)*window.pixelX*64,(i/8)*window.pixelY*64); 
+        Tile.setTexture(grassTexture);
+        tiles.push_back(Tile);
+        std::cout << Tile;
+    }
+    for (auto& tile : tiles){
+        objManager.addObject(tile);
+    }
 
     glClearColor(0.2f, 0.3f, 0.3f, 1.0f); //заполнение экрана цветом
 
     glfwSetInputMode(window.getWindow(), GLFW_CURSOR, GLFW_CURSOR_HIDDEN);
     int width, height;//создаем переменные для высоты и ширины окна
-    //cursor.setTexture(loadTexture(asset("cursor.png")));   //"../assets/cursor.png"
     cursor.setTexture(loadTexture(asset("cursor.png")));   //"../assets/cursor.png"
-    std::cout << asset("cursor.png") << "\n";
     glfwGetFramebufferSize(window.getWindow(), &width, &height);
     
     cursor.updateVertices();
-
+    std::cout << "Размер int: "<< sizeof(int)<< "\n";
+    std::cout << "Размер float: "<< sizeof(float)<< "\n";
+    std::cout << "Размер double: "<< sizeof(double)<< "\n";
     std::cout << "Размер GameObject: "<< sizeof(GameObject)<< "\n";
     std::cout << "Размер Cursor: "<< sizeof(Cursor)<< "\n";
     std::cout << "Размер Window: "<< sizeof(Window)<< "\n";
     std::cout << "Размер SymbolObject: "<< sizeof(SymbolObject)<< "\n";
     std::cout << "Размер TextObject: "<< sizeof(TextObject)<< "\n";
+    std::cout << "Размер ObjectManager: "<< sizeof(ObjectManager)<< "\n";
     double mouseX, mouseY;
     std::cout << BUILD_MODE <<std::endl;
     while (!glfwWindowShouldClose(window.getWindow()))//Главный цикл. Работает и ждет пока окно не будет закрыто
     {
         
-        //glfwGetFramebufferSize(window.getWindow(), &width, &height);//получаем размер буфера окна
-        //glViewport(0, 0, width, height);//создаем вьюпорт для игры
         glClear(GL_COLOR_BUFFER_BIT);//когда берем новый буфер то заполняем его цветом.
         glUseProgram(shaderprogram);
-
-        glfwGetCursorPos(window.getWindow(), &mouseX, &mouseY);
-
-        // Рисуем только контуры (линии) вместо заливки
+        
         glPolygonMode(GL_FRONT_AND_BACK, GL_FILL);
         
-        
+        glfwGetCursorPos(window.getWindow(), &mouseX, &mouseY);
         cursor.mousePos(mouseX, mouseY, window.getWidth(), window.getHeight());
         //glUseProgram(shaderprogramforText);
+
+        /*for (auto& tile : tiles){
+            tile.draw();
+        }*/
 
 
         // Можно вернуть обратно на GL_LINE для других объектов, но пока не нужно
         objManager.updateAll(window.pixelX, window.pixelY);
-        glfwSwapBuffers(window.getWindow());//меняем буферы окна (у нас двойная буферизация)
+        glfwSwapBuffers(window.getWindow());
         
         glfwPollEvents();//проверка всех событий по колбеку
     }
