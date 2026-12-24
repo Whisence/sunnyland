@@ -11,7 +11,7 @@ private:
     bool isWindowed;
     int height;
     int width;
-    
+    ObjectManager* objectManagerPtr = nullptr;
     const char* title;
     GLFWwindow* window;
     int windowedX, windowedY, windowedWidth, windowedHeight;
@@ -25,6 +25,7 @@ public:
     GLFWwindow* getWindow() const { return window; }
     int getWidth() {return width;}
     int getHeight() {return height;}
+    void connectObjectManager(ObjectManager* objmanager){objectManagerPtr = objmanager;}
     static void keyboardCallback(GLFWwindow* glfwWin, int key, int scancode, int action, int mods);
     static void framebufferSizeCallback(GLFWwindow* glfwWin, int newWidth, int newHeight);
     ~Window();

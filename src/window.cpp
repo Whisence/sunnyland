@@ -70,6 +70,8 @@ void Window::framebufferSizeCallback(GLFWwindow* glfwWin, int newWidth, int newH
         win->height = newHeight;
         glViewport(0, 0, win->width, win->height);
         win->pixelResolution();
+        if (win->objectManagerPtr)
+            win->objectManagerPtr->resize_repos(win->pixelX,win->pixelY);
     }
 }
 void Window::pixelResolution(){
@@ -79,6 +81,7 @@ void Window::pixelResolution(){
 
 Window::~Window() {
     if (window) {
+        objectManagerPtr = nullptr;
         glfwDestroyWindow(window);
         glfwTerminate();
     }

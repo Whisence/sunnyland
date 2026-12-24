@@ -13,7 +13,10 @@ public:
     int ID;
     int width = 1; //Ширина в пикселях
     int height = 1; //Высота в пикселях
+    int xpos = 0;//Позиция в пикселях по X
+    int ypos = 0;//Позиция в пикселях по Y
     void setPixelSize(int width, int height) {this->width = width; this->height = height;}
+    void setPixelPos(int xpos, int ypos) {this->xpos = xpos; this->ypos = ypos;}
     float angle;
     GameObject();
     virtual ~GameObject() = default;

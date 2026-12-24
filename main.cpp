@@ -43,6 +43,8 @@ int main(){
         std::cerr << "Failed to initialize GLFW" << std::endl;
         return EXIT_FAILURE;
     }
+    
+
     Window window(840, 640, "Sunny land!"); //Создания объекта окна из класса окна
     // Проверка библиотек
     if (!window.getWindow()) {
@@ -50,7 +52,8 @@ int main(){
         glfwTerminate();
         return EXIT_FAILURE;//проверка если окно не запустилось
     }
-
+    
+    //glUseProgram(objManager.shaderprogram);
     glfwMakeContextCurrent(window.getWindow());//создаем контекст окна и делаем его активным
     
     // Инициализация GLAD
@@ -62,26 +65,39 @@ int main(){
     glEnable(GL_BLEND);//Включаем GL_BLEND чтобы цвета могли смешиваться по Z
     glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);//разрешаем смешивать цвета по прозрачности объектов
 
-    GLuint shaderprogram = compileShader();
-    GLuint shaderprogramforText = compileShaderforText();
+    //GLuint shaderprogram = compileShader();
+    //GLuint shaderprogramforText = compileShaderforText();
     glfwSwapInterval(1);//Настраиваем интервал смены кадров, чтобы не рисовать кадры которые и так не видно.
-    ObjectManager objManager;
     
-    Cursor cursor; cursor.setPixelSize(64*4, 64*4); objManager.addObject(cursor);
+    ObjectManager objManager;
+    window.connectObjectManager(&objManager);
+    objManager.initshaders();
+    
+    
+    
+    GLuint fontTexture = loadTexture(asset("font3.png"));
+    
+    Cursor cursor; cursor.setPixelSize(64*4, 64*4); objManager.addInterface(cursor);
+    TextObject text(u"Hello Everybody", 0, 0, glm::vec4(1.0f,1.0f,0.0f,1.0f)); 
+    TextObject test(u"Mouse pos X:", 0, -128, glm::vec4(0.0f,1.0f,1.0f,1.0f)); 
+    text.setTexture(fontTexture);
+    test.setTexture(fontTexture);
+    objManager.addInterface(text);
+    objManager.addInterface(test);
+
     std::cout << cursor;
     std::vector <GameObject> tiles;
     GLuint grassTexture = loadTexture(asset("grass1.png"));
     GLuint tileTexture = loadTexture(asset("tile.png"));
     for (int i=0; i<64; i++){
-        GameObject Tile; Tile.setPixelSize(64,64); Tile.setPosition((i%8)*window.pixelX*64,(i/8)*window.pixelY*64); 
+        GameObject Tile; Tile.setPixelSize(64,64); Tile.setPixelPos(i%8*64,i/8*64); 
         Tile.setTexture(grassTexture);
         tiles.push_back(Tile);
-        std::cout << Tile;
+        //std::cout << Tile;
     }
     for (auto& tile : tiles){
         objManager.addObject(tile);
     }
-
     glClearColor(0.2f, 0.3f, 0.3f, 1.0f); //заполнение экрана цветом
 
     glfwSetInputMode(window.getWindow(), GLFW_CURSOR, GLFW_CURSOR_HIDDEN);
@@ -101,11 +117,12 @@ int main(){
     std::cout << "Размер ObjectManager: "<< sizeof(ObjectManager)<< "\n";
     double mouseX, mouseY;
     std::cout << BUILD_MODE <<std::endl;
+    objManager.resize_repos(window.pixelX,window.pixelY);
     while (!glfwWindowShouldClose(window.getWindow()))//Главный цикл. Работает и ждет пока окно не будет закрыто
     {
         
         glClear(GL_COLOR_BUFFER_BIT);//когда берем новый буфер то заполняем его цветом.
-        glUseProgram(shaderprogram);
+        //glUseProgram(shaderprogram);
         
         glPolygonMode(GL_FRONT_AND_BACK, GL_FILL);
         
@@ -115,17 +132,20 @@ int main(){
 
         /*for (auto& tile : tiles){
             tile.draw();
+        }int i =0;
+        for (auto& tile : tiles){
+        tile.setPosition((i%8)*window.pixelX*64,(i/8)*window.pixelY*64); 
+        i++;
         }*/
-
-
+        
         // Можно вернуть обратно на GL_LINE для других объектов, но пока не нужно
-        objManager.updateAll(window.pixelX, window.pixelY);
+        objManager.updateAll();
         glfwSwapBuffers(window.getWindow());
         
         glfwPollEvents();//проверка всех событий по колбеку
     }
-
-    glDeleteProgram(shaderprogram);
-    glDeleteProgram(shaderprogramforText);
+    objManager.killshaders();
+    //glDeleteProgram(shaderprogram);
+    //glDeleteProgram(shaderprogramforText);
     return EXIT_SUCCESS;//возвращаем успешный выход из игры
 }

@@ -7,11 +7,14 @@
         updateVertices();
         
 }*/
-SymbolObject::SymbolObject(std::uint16_t charcode, float x, float y, glm::vec4 color)
+SymbolObject::SymbolObject(std::uint16_t charcode, int x, int y, glm::vec4 color)
     : character(charcode), color(color)
 {       
-        if (character > 64 && character <= 96) UpperCase = true; else UpperCase = false;
-        setPosition(x,y);
+        if (character > 64 && character <= 96) {UpperCase = true; setPixelSize(64,64);}
+        else {UpperCase = false; setPixelSize(64,48);}
+
+        setPixelPos(x,y);
+        
         //updateVertices();
         init();
         
@@ -19,13 +22,16 @@ SymbolObject::SymbolObject(std::uint16_t charcode, float x, float y, glm::vec4 c
 void SymbolObject::Verticesinit(){
         int index = this->character;
         if (UpperCase) index-=64;
-        if (!UpperCase) index-=96;
+        if (index == 32) index = 63;
+        
+        else    if (!UpperCase) index-=70;
+        
         
         if (index > Glyphs.size()) {//Случай выхода за массив букв
                 verticesT[0] = {{pos.x, pos.y + size.y},                  {Glyphs[0].x0, Glyphs[0].y1}, color};   // левый верх
                 verticesT[1] = {{pos.x, pos.y},                           {Glyphs[0].x0, Glyphs[0].y0}, color};   // левый низ
                 verticesT[2] = {{pos.x + size.x / 2, pos.y},              {Glyphs[0].x1, Glyphs[0].y0}, color};   // правый низ
-                verticesT[3] = {{pos.x + size.x / 2, pos.y + size.y}, {Glyphs[0].x1, Glyphs[0].y1}, color};   // правый верх
+                verticesT[3] = {{pos.x + size.x / 2, pos.y + size.y},     {Glyphs[0].x1, Glyphs[0].y1}, color};   // правый верх
                 return;
         }
         verticesT[0] = {{pos.x, pos.y + size.y},              {Glyphs[index].x0, Glyphs[index].y1}, {color.r, color.g, color.b, color.a}};   // левый верх
@@ -59,12 +65,19 @@ void SymbolObject::init(){
     updateVertices();
 }
 
-TextObject::TextObject(std::u16string text, float x, float y, glm::vec4 color){
+TextObject::TextObject(std::u16string text, int x, int y, glm::vec4 color){
         for (int i = 0; i < text.size(); i++)
-
-                this->symbols_list.push_back(SymbolObject(text[i], x+(0.07f*i), y, {color.r,color.g,color.b,color.a,}));
+                this->symbols_list.push_back(SymbolObject(text[i], x+(36*i), y, {color.r,color.g,color.b,color.a,}));
 }
-void TextObject::draw(){
+void TextObject::changeText(std::u16string text){
+        int x = symbols_list[0].xpos;
+        int y = symbols_list[0].ypos;
+        glm::vec4 color = symbols_list[0].color;
+        symbols_list.clear();
+        for (int i = 0; i < text.size(); i++)
+                symbols_list.push_back(SymbolObject(text[i], x+(36*i), y, {color.r,color.g,color.b,color.a}));
+}
+void TextObject::draw(){ 
         for (int i = 0; i < symbols_list.size(); i++)
                 symbols_list[i].draw();
 }
