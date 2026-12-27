@@ -8,7 +8,7 @@ class GameObject{
 public:
     glm::vec2 pos = glm::vec2 (0.0f, 0.0f);
     glm::vec2 size = glm::vec2 (1.0f, 1.0f);
-    glm::vec2 speed;
+    //glm::vec2 speed;
     GLuint VAO, VBO;
     int ID;
     int width = 1; //Ширина в пикселях
@@ -17,7 +17,7 @@ public:
     int ypos = 0;//Позиция в пикселях по Y
     void setPixelSize(int width, int height) {this->width = width; this->height = height;}
     void setPixelPos(int xpos, int ypos) {this->xpos = xpos; this->ypos = ypos;}
-    float angle;
+    //float angle;
     GameObject();
     virtual ~GameObject() = default;
     virtual void update(float deltaTime);
