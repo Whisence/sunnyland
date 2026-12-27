@@ -14,6 +14,9 @@ void ObjectManager::addInterface(TextObject& obj){
     for (auto& objs : obj.symbols_list)
         interface.push_back(&objs); 
 }
+//void ObjectManager::deleteInterface(TextObject& obj){
+    
+//}
 void ObjectManager::createObject(std::string name, std::string type, float posx, float posy, float sizex, float sizey){
     return;
 }

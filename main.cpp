@@ -13,6 +13,7 @@
 #include "src/BuildMode.h"
 #include <vector>
 #include <string>
+
 #ifdef _WIN32 //Включаем библиотеку windows для ввода и вывода на данный момент.(Если не windows то не включаем)
 #define WIN32_LEAN_AND_MEAN //Эта директива облегчает библиотеку windows.h
 #include <windows.h>
@@ -118,6 +119,8 @@ int main(){
     double mouseX, mouseY;
     std::cout << BUILD_MODE <<std::endl;
     objManager.resize_repos(window.pixelX,window.pixelY);
+    test.changeText(u"Aboba");
+    //objManager.addInterface(test);
     while (!glfwWindowShouldClose(window.getWindow()))//Главный цикл. Работает и ждет пока окно не будет закрыто
     {
         

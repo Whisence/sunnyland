@@ -7,6 +7,14 @@
         updateVertices();
         
 }*/
+
+inline std::u16string convertText(uint16_t t){
+        std::u16string text;
+        text.push_back(static_cast<char16_t>(t));
+        return text;
+}
+
+
 SymbolObject::SymbolObject(std::uint16_t charcode, int x, int y, glm::vec4 color)
     : character(charcode), color(color)
 {       
@@ -67,16 +75,16 @@ void SymbolObject::init(){
 
 TextObject::TextObject(std::u16string text, int x, int y, glm::vec4 color){
         for (int i = 0; i < text.size(); i++)
-                this->symbols_list.push_back(SymbolObject(text[i], x+(36*i), y, {color.r,color.g,color.b,color.a,}));
+                this->symbols_list.push_back(SymbolObject(text[i], x+(36*i), y, {color.r,color.g,color.b,color.a}));
 }
 void TextObject::changeText(std::u16string text){
-        int x = symbols_list[0].xpos;
-        int y = symbols_list[0].ypos;
-        glm::vec4 color = symbols_list[0].color;
-        symbols_list.clear();
         for (int i = 0; i < text.size(); i++)
-                symbols_list.push_back(SymbolObject(text[i], x+(36*i), y, {color.r,color.g,color.b,color.a}));
-}
+                if (i < symbols_list.size())
+                        this->symbols_list[i].character = text[i];
+                else
+                        this->symbols_list.push_back(SymbolObject(text[i], symbols_list[i-1].xpos+(36), symbols_list[i-1].ypos, symbols_list[i-1].color));
+        while (symbols_list.size() > text.size()) symbols_list.pop_back();
+}       
 void TextObject::draw(){ 
         for (int i = 0; i < symbols_list.size(); i++)
                 symbols_list[i].draw();

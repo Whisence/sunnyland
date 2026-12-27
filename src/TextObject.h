@@ -6,6 +6,7 @@
 #include <array>
 #include <string>
 #include <vector>
+inline std::u16string convertText(int t);
 class SymbolObject : public GameObject{
     public:
         glm::vec4 color;
