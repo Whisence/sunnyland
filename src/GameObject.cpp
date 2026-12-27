@@ -6,7 +6,7 @@
 
 
 GameObject::GameObject()
-    : pos(0.0f), size(1.0f), speed(0.0f), angle(0.0f)
+    : pos(0.0f), size(1.0f)
     {
         glGenVertexArrays(1, &VAO);
         glGenBuffers(1, &VBO);

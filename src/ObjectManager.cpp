@@ -1,5 +1,20 @@
 #include "ObjectManager.h"
 
+void ObjectManager::genBuffers(){
+    glGenVertexArrays(1,&VAO);
+    glGenBuffers(1,&VBO);
+    glGenVertexArrays(1,&txtVAO);
+    glGenBuffers(1,&txtVBO);
+}
+
+
+
+
+
+
+
+
+
 
 void ObjectManager::draw(){
     for (auto* obj : objects) obj->draw();
@@ -33,6 +48,7 @@ void ObjectManager::updateAll(){
     }
 }
 void ObjectManager::resize_repos(float pixelX, float pixelY){
+    this->pixelX = pixelX; this->pixelY = pixelY;
     for (auto* obj : objects){
         obj->setSize(obj->width*pixelX, obj->height*pixelY);
         obj->setPosition(obj->xpos*pixelX, obj->ypos*pixelY);

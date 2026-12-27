@@ -9,7 +9,6 @@
 #include "src/shaders.h"
 #include "src/TextObject.h"
 #include "src/ObjectManager.h"
-//#include "src/AssetsManager.h"
 #include "src/BuildMode.h"
 #include <vector>
 #include <string>
@@ -66,8 +65,6 @@ int main(){
     glEnable(GL_BLEND);//Включаем GL_BLEND чтобы цвета могли смешиваться по Z
     glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);//разрешаем смешивать цвета по прозрачности объектов
 
-    //GLuint shaderprogram = compileShader();
-    //GLuint shaderprogramforText = compileShaderforText();
     glfwSwapInterval(1);//Настраиваем интервал смены кадров, чтобы не рисовать кадры которые и так не видно.
     
     ObjectManager objManager;
@@ -125,30 +122,16 @@ int main(){
     {
         
         glClear(GL_COLOR_BUFFER_BIT);//когда берем новый буфер то заполняем его цветом.
-        //glUseProgram(shaderprogram);
         
         glPolygonMode(GL_FRONT_AND_BACK, GL_FILL);
         
         glfwGetCursorPos(window.getWindow(), &mouseX, &mouseY);
         cursor.mousePos(mouseX, mouseY, window.getWidth(), window.getHeight());
-        //glUseProgram(shaderprogramforText);
-
-        /*for (auto& tile : tiles){
-            tile.draw();
-        }int i =0;
-        for (auto& tile : tiles){
-        tile.setPosition((i%8)*window.pixelX*64,(i/8)*window.pixelY*64); 
-        i++;
-        }*/
-        
-        // Можно вернуть обратно на GL_LINE для других объектов, но пока не нужно
         objManager.updateAll();
         glfwSwapBuffers(window.getWindow());
         
         glfwPollEvents();//проверка всех событий по колбеку
     }
-    objManager.killshaders();
-    //glDeleteProgram(shaderprogram);
-    //glDeleteProgram(shaderprogramforText);
+    objManager.deleteshaders();
     return EXIT_SUCCESS;//возвращаем успешный выход из игры
 }

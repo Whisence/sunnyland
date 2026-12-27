@@ -86,3 +86,8 @@ Window::~Window() {
         glfwTerminate();
     }
 }
+
+void Window::connectObjectManager(ObjectManager* objmanager){
+    objectManagerPtr = objmanager; 
+    if (objectManagerPtr)
+        objectManagerPtr->resize_repos(this->pixelX,this->pixelY);}

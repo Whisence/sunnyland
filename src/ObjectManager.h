@@ -9,9 +9,15 @@
 
 class ObjectManager{
 private:
+    float pixelX = 1f;
+    float pixelY = 1f;
     GLuint shaderprogram;
     GLuint shaderprogramfortext;
 public:
+    GLuint VAO, VBO; //Единый буфер для всех объектов
+    GLuint txtVAO, txtVBO; //Отдельный буфер для текста, из за цвета
+    void genBuffers();
+
     void createObject(std::string name, std::string type, float posx, float posy, float sizex, float sizey);
     //функция обновления вершин для всех объектов от изменения размера окна
     //std::vector <GameObject> objects; На будущее надо бы хранить все здесь хз
@@ -23,9 +29,7 @@ public:
     void draw();
     void updateAll();
     void resize_repos(float pixelX,float pixelY);
-    void initShaderProgram(){shaderprogram = compileShader();};
-    void initShaderProgramforText(){shaderprogramfortext = compileShaderforText();};
-    void initshaders(){  initShaderProgram();  initShaderProgramforText();  glUseProgram(shaderprogram);}
-    void killshaders(){ glDeleteProgram(shaderprogram); glDeleteProgram(shaderprogramfortext);}
+    void initshaders(){  shaderprogram = compileShader();  shaderprogramfortext = compileShaderforText();  glUseProgram(shaderprogram);}
+    void deleteshaders(){ glDeleteProgram(shaderprogram); glDeleteProgram(shaderprogramfortext);}
 };
 #endif
