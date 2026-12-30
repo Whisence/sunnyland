@@ -12,12 +12,8 @@ class SymbolObject : public GameObject{
         glm::vec4 color;
         bool UpperCase;
         uint16_t character;
-        //SymbolObject(int charcode, float x, float y); //Конструктор
         SymbolObject (std::uint16_t charcode, int x, int y, glm::vec4 color); //новый конструктор
         ~SymbolObject() = default;//Деструктор
-        void Verticesinit() override;
-        void init() override;
-        void updateVertices() override;
         VertexRGBA verticesT[4];
 };
 class TextObject{
@@ -25,7 +21,6 @@ class TextObject{
         TextObject(std::u16string text, int x, int y, glm::vec4 color);
         ~TextObject() = default; //деструктор
         std::vector<SymbolObject> symbols_list;
-        void draw();
         void changeText(std::u16string text);
         void setTexture(GLuint TexID);
 };

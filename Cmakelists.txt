@@ -25,8 +25,10 @@ src/GameObject.cpp
 src/TextureLoader.cpp 
 src/Cursor.cpp 
 src/shaders.cpp 
-src/TextObject.cpp
-src/ObjectManager.cpp
+#src/TextObject.cpp
+src/ObjectManager.cpp 
+src/render.cpp 
+game.cpp
 assets/icon.rc #В идеале на будущее вынести в отдельное место, из за этого не будет кроссплатформенности.
 )
 target_compile_options(game PRIVATE /utf-8)#Для работы utf8

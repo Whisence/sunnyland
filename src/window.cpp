@@ -8,7 +8,7 @@ Window::Window(int width, int height, const char* title){
     this->window = nullptr;
     std::cout << "window object created!" << std::endl;
     windowInit();
-    
+    renderer.setPixelSize(pixelX, pixelY);
 }
 
 void Window::windowInit() {
@@ -70,8 +70,7 @@ void Window::framebufferSizeCallback(GLFWwindow* glfwWin, int newWidth, int newH
         win->height = newHeight;
         glViewport(0, 0, win->width, win->height);
         win->pixelResolution();
-        if (win->objectManagerPtr)
-            win->objectManagerPtr->resize_repos(win->pixelX,win->pixelY);
+        renderer.setPixelSize(win->pixelX, win->pixelY);
     }
 }
 void Window::pixelResolution(){
@@ -81,13 +80,7 @@ void Window::pixelResolution(){
 
 Window::~Window() {
     if (window) {
-        objectManagerPtr = nullptr;
         glfwDestroyWindow(window);
         glfwTerminate();
     }
 }
-
-void Window::connectObjectManager(ObjectManager* objmanager){
-    objectManagerPtr = objmanager; 
-    if (objectManagerPtr)
-        objectManagerPtr->resize_repos(this->pixelX,this->pixelY);}
