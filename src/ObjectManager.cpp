@@ -5,16 +5,17 @@ ObjectManager OM;
 void ObjectManager::addObject(GameObject& obj){
     objects.push_back(&obj);
     amountOfObjects++;
-
 }
-void ObjectManager::addInterface(GameObject& obj){
-    interface.push_back(&obj); 
+void ObjectManager::deleteObject(GameObject& obj){
+    objects.erase(objects.begin() + obj.ID);
+    changeID(obj.ID);
 }
-void ObjectManager::addInterface(TextObject& obj){
-    for (auto& objs : obj.symbols_list)
-        interface.push_back(&objs); 
+void ObjectManager::changeID(int ID){
+    for (auto obj : objects){
+        if (obj->ID > ID) obj->ID--;
+    }
+    amountOfObjects--;
 }
-
 void ObjectManager::updateAll(){
     return;
     /*for (auto* obj : objects){ 

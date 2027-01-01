@@ -1,7 +1,7 @@
 #ifndef GAME_OBJECT
 #define GAME_OBJECT
 #include <glm/glm.hpp>
-#include <GLFW/glfw3.h>
+#include <glad/glad.h>
 #include "Vertex.h"
 #include <iostream>
 //#include "ObjectManager.h"
@@ -16,9 +16,10 @@ public:
     void setPixelSize(int width, int height) {this->width = width; this->height = height;}
     void setPixelPos(int xpos, int ypos) {this->xpos = xpos; this->ypos = ypos;}
     void setTexture(GLuint texID) { textureID = texID; }
+    virtual void update();
     GameObject();
-    GameObject(int _xpos, int _ypos, int _width, int _height ) : xpos(_xpos), ypos(_ypos), width(_width), height(_height){}
-    virtual ~GameObject() = default;
+    GameObject(int _xpos, int _ypos, int _width, int _height );
+    virtual ~GameObject();
     
     
 protected:

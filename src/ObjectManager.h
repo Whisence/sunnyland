@@ -14,12 +14,10 @@ private:
 public:
     int amountOfObjects = 0;
     std::vector <GameObject*> objects;
-    std::vector <GameObject*> interface;
     void addObject(GameObject& obj);
-    void addInterface(GameObject& obj);
-    void addInterface(TextObject& obj);
+    void deleteObject(GameObject& obj);
+    void changeID(int ID);
     void updateAll();
-    
 };
 extern ObjectManager OM;
 #endif

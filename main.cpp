@@ -19,7 +19,6 @@
 #define WIN32_LEAN_AND_MEAN //Эта директива облегчает библиотеку windows.h
 #include <windows.h>
 #endif
-#include "src/AssetsManager.h"
 
 
 
@@ -32,7 +31,7 @@ int main(){
         SetConsoleOutputCP(CP_UTF8);
         SetConsoleCP(CP_UTF8);
     #endif
-    std::cout << "Sunny Land! alpha 0.2" << std::endl; //Вывод названия игры для проверки запуска
+    std::cout << "Sunny Land! alpha 0.3" << std::endl; //Вывод названия игры для проверки запуска
 
     glfwSetErrorCallback(error_callback); //Устанавливаем колбек для ошибок
 
@@ -68,31 +67,12 @@ int main(){
 
     glfwSwapInterval(1);//Настраиваем интервал смены кадров, чтобы не рисовать кадры которые и так не видно.
     
-    
     gameInit();
     
-    GLuint fontTexture = loadTexture(asset("font3.png"));
-    Cursor cursor; cursor.setPixelSize(256, 256);
-
-
-    std::cout << cursor;
-    std::vector <GameObject> tiles;
-    GLuint grassTexture = loadTexture(asset("grass1.png"));
-    GLuint tileTexture = loadTexture(asset("tile.png"));
-    for (int i=0; i<64; i++){
-        GameObject Tile(i%8*64, i/8*64, 64,64);
-        Tile.setTexture(grassTexture);
-        tiles.push_back(Tile);
-        //std::cout << Tile;
-    }
-    for (auto& tile : tiles){
-        OM.addObject(tile);
-    }
     glClearColor(0.2f, 0.3f, 0.3f, 1.0f); //заполнение экрана цветом
 
     glfwSetInputMode(window.getWindow(), GLFW_CURSOR, GLFW_CURSOR_HIDDEN);
     int width, height;//создаем переменные для высоты и ширины окна
-    cursor.setTexture(loadTexture(asset("cursor.png")));   //"../assets/cursor.png"
     glfwGetFramebufferSize(window.getWindow(), &width, &height);
     std::cout << "Размер int: "<< sizeof(int)<< "\n";
     std::cout << "Размер float: "<< sizeof(float)<< "\n";
@@ -103,11 +83,9 @@ int main(){
     std::cout << "Размер SymbolObject: "<< sizeof(SymbolObject)<< "\n";
     std::cout << "Размер TextObject: "<< sizeof(TextObject)<< "\n";
     std::cout << "Размер ObjectManager: "<< sizeof(ObjectManager)<< "\n";
-    double mouseX, mouseY;
+    double mouseX, mouseY; int cursorID = 0;
     std::cout << BUILD_MODE <<std::endl;
-
-    OM.addObject(cursor);
-
+    std::cout << cursorID << std::endl;
     //test.changeText(u"Aboba");
     //objManager.addInterface(test);
     while (!glfwWindowShouldClose(window.getWindow()))//Главный цикл. Работает и ждет пока окно не будет закрыто
@@ -119,7 +97,9 @@ int main(){
         
         glfwGetCursorPos(window.getWindow(), &mouseX, &mouseY);
         //std::cout << mouseX << " " << mouseY << " Окно: "<< window.getWidth()<< " "<< window.getHeight()<< std::endl;
-        cursor.mousePos(mouseX, mouseY, window.getWidth(), window.getHeight());
+        
+        static_cast<Cursor*>(OM.objects[cursorID])->mousePos(mouseX, mouseY, window.getWidth(), window.getHeight());
+        gameUpdate();
         renderer.fillBuffers();
         renderer.render();
         glfwSwapBuffers(window.getWindow());
